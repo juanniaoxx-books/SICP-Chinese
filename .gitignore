@@ -1,0 +1,11 @@
+.venv/
+site/
+work/
+__pycache__/
+*.pyc
+.DS_Store
+docs/chapters/
+docs/images/
+docs/contents.md
+docs/glossary.md
+sicp.pdf

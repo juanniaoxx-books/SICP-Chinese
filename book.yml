@@ -1,0 +1,20 @@
+book:
+  title: 计算机程序的构造和解释
+  en_title: "Structure and Interpretation of Computer Programs"
+  edition: 第二版
+  authors: "Harold Abelson、Gerald Jay Sussman、Julie Sussman"
+  publisher: MIT Press, 1996
+  site_url: https://juanniaoxx-books.github.io/SICP-Chinese/
+  repo: https://github.com/juanniaoxx-books/SICP-Chinese
+volumes:
+  - {label: 卷一, zh: 构造过程抽象, en: Building Abstractions with Procedures}
+  - {label: 卷二, zh: 构造数据抽象, en: Building Abstractions with Data}
+  - {label: 卷三, zh: 模块化、对象和状态, en: Modularity, Objects, and State}
+  - {label: 卷四, zh: 元语言抽象, en: Metalinguistic Abstraction}
+  - {label: 卷五, zh: 寄存器机器里的计算, en: Computing with Register Machines}
+chapters:
+  - {num: 1, src: c1.md, vol: 0, zh: 构造过程抽象, en: "Building Abstractions with Procedures"}
+  - {num: 2, src: c2.md, vol: 1, zh: 构造数据抽象, en: "Building Abstractions with Data"}
+  - {num: 3, src: c3.md, vol: 2, zh: 模块化、对象和状态, en: "Modularity, Objects, and State"}
+  - {num: 4, src: c4.md, vol: 3, zh: 元语言抽象, en: "Metalinguistic Abstraction"}
+  - {num: 5, src: c5.md, vol: 4, zh: 寄存器机器里的计算, en: "Computing with Register Machines"}
