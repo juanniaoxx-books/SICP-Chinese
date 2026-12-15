@@ -16,11 +16,11 @@ hide:
 </div>
 <div class="vol-grid">
 <!-- VOLUMES:START -->
-<a class="vol-card" href="chapters/ch01/"><div class="vol-no">卷一</div><div class="vol-title">构造过程抽象</div><div class="vol-en">Building Abstractions with Procedures</div><div class="vol-chap">第 1 章　构造过程抽象</div></a>
-<a class="vol-card" href="chapters/ch02/"><div class="vol-no">卷二</div><div class="vol-title">构造数据抽象</div><div class="vol-en">Building Abstractions with Data</div><div class="vol-chap">第 2 章　构造数据抽象</div></a>
-<a class="vol-card" href="chapters/ch03/"><div class="vol-no">卷三</div><div class="vol-title">模块化、对象和状态</div><div class="vol-en">Modularity</div><div class="vol-chap">第 3 章　模块化、对象和状态</div></a>
-<a class="vol-card" href="chapters/ch04/"><div class="vol-no">卷四</div><div class="vol-title">元语言抽象</div><div class="vol-en">Metalinguistic Abstraction</div><div class="vol-chap">第 4 章　元语言抽象</div></a>
-<a class="vol-card" href="chapters/ch05/"><div class="vol-no">卷五</div><div class="vol-title">寄存器机器里的计算</div><div class="vol-en">Computing with Register Machines</div><div class="vol-chap">第 5 章　寄存器机器里的计算</div></a>
+<a class="vol-card" href="chapters/ch01/"><div class="vol-no">第 1 章</div><div class="vol-title">构造过程抽象</div><div class="vol-en">Building Abstractions with Procedures</div></a>
+<a class="vol-card" href="chapters/ch02/"><div class="vol-no">第 2 章</div><div class="vol-title">构造数据抽象</div><div class="vol-en">Building Abstractions with Data</div></a>
+<a class="vol-card" href="chapters/ch03/"><div class="vol-no">第 3 章</div><div class="vol-title">模块化、对象和状态</div><div class="vol-en">Modularity, Objects, and State</div></a>
+<a class="vol-card" href="chapters/ch04/"><div class="vol-no">第 4 章</div><div class="vol-title">元语言抽象</div><div class="vol-en">Metalinguistic Abstraction</div></a>
+<a class="vol-card" href="chapters/ch05/"><div class="vol-no">第 5 章</div><div class="vol-title">寄存器机器里的计算</div><div class="vol-en">Computing with Register Machines</div></a>
 <!-- VOLUMES:END -->
 </div>
 <div class="cover-stats">

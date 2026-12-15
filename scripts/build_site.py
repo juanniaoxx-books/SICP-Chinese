@@ -174,6 +174,16 @@ def write_chapters(book):
 
 def build_volume_cards(book):
     cards = []
+    if not book.get("volumes"):
+        # 不分卷的书：每章一张卡片
+        for c in book["chapters"]:
+            cards.append(
+                '<a class="vol-card" href="chapters/%s/">'
+                '<div class="vol-no">第 %d 章</div><div class="vol-title">%s</div>'
+                '<div class="vol-en">%s</div></a>'
+                % (chapter_slug(c), c["num"], html.escape(c["zh"]), html.escape(c["en"]))
+            )
+        return "\n".join(cards)
     for vi, vol in enumerate(book["volumes"]):
         chapters = [c for c in book["chapters"] if c["vol"] == vi]
         if not chapters:
@@ -211,13 +221,18 @@ def update_region(text, start, end, payload):
 def build_contents(book, info):
     prefix = "../"
     chunks = []
-    for vi, vol in enumerate(book["volumes"]):
-        chapters = [c for c in book["chapters"] if c["vol"] == vi]
+    vols = book.get("volumes") or []
+    if vols:
+        groups = [(vi, vol, [c for c in book["chapters"] if c["vol"] == vi]) for vi, vol in enumerate(vols)]
+    else:
+        groups = [(None, None, book["chapters"])]
+    for vi, vol, chapters in groups:
         if not chapters:
             continue
-        chunks.append('<div class="toc-vol">')
-        chunks.append('<h2 id="vol-%d">%s　%s</h2>' % (vi + 1, vol["label"], html.escape(vol["zh"])))
-        chunks.append('<p class="toc-vol-en">Volume %d · %s</p>' % (vi + 1, html.escape(vol["en"])))
+        if vol:
+            chunks.append('<div class="toc-vol">')
+            chunks.append('<h2 id="vol-%d">%s　%s</h2>' % (vi + 1, vol["label"], html.escape(vol["zh"])))
+            chunks.append('<p class="toc-vol-en">Volume %d · %s</p>' % (vi + 1, html.escape(vol["en"])))
         for ch in chapters:
             slug = chapter_slug(ch)
             chunks.append(
@@ -232,7 +247,8 @@ def build_contents(book, info):
                 for s in secs:
                     chunks.append('<a href="%schapters/%s/#%s">%s</a>' % (prefix, slug, s["anchor"], html.escape(s["text"])))
                 chunks.append("</div>")
-        chunks.append("</div>")
+        if vol:
+            chunks.append("</div>")
     return "\n".join(chunks)
 
 
@@ -244,6 +260,20 @@ def build_glossary(book):
             cells = line.split("\t")
             if len(cells) >= 4:
                 rows.append((cells[0], cells[1], cells[2], cells[3]))
+    if not book.get("volumes"):
+        blocks = [
+            "---", "title: 术语表", "hide:", "  - toc", "---", "",
+            "# 术语表", "",
+            '<p class="page-lead">全书术语按英文条目排序；「章」列为该词首次出现的章节，'
+            "说明中的「—」表示暂无单独释义。</p>",
+            "",
+            "| English | 中文 | 说明 | 章 |",
+            "|---|---|---|---|",
+        ]
+        for en, zh, note, ch in sorted(rows, key=lambda r: r[0].lower()):
+            blocks.append("| %s | %s | %s | %s |" % (en, zh, note or "—", ch))
+        return "\n".join(blocks)
+
     vol_of = {c["num"]: c["vol"] for c in book["chapters"]}
     groups = {}
     for en, zh, note, ch in rows:
@@ -294,14 +324,19 @@ def sync_nav(book):
     if not path.exists():
         return
     text = path.read_text(encoding="utf-8")
+    vols = book.get("volumes") or []
     nav = ["nav:"]
-    for vi, vol in enumerate(book["volumes"]):
-        chapters = [c for c in book["chapters"] if c["vol"] == vi]
-        if not chapters:
-            continue
-        nav.append("  - %s　%s:" % (vol["label"], vol["zh"]))
-        for c in chapters:
-            nav.append("      - 第 %d 章　%s: chapters/%s.md" % (c["num"], c["zh"], chapter_slug(c)))
+    if vols:
+        for vi, vol in enumerate(vols):
+            chapters = [c for c in book["chapters"] if c["vol"] == vi]
+            if not chapters:
+                continue
+            nav.append("  - %s　%s:" % (vol["label"], vol["zh"]))
+            for c in chapters:
+                nav.append("      - 第 %d 章　%s: chapters/%s.md" % (c["num"], c["zh"], chapter_slug(c)))
+    else:
+        for c in book["chapters"]:
+            nav.append("  - 第 %d 章　%s: chapters/%s.md" % (c["num"], c["zh"], chapter_slug(c)))
     nav.append("  - 附录:")
     nav.append("      - 术语表: glossary.md")
     nav.append("      - 关于本书: about.md")
@@ -311,14 +346,19 @@ def sync_nav(book):
     booknav.append("      link: .")
     booknav.append("    - text: 目录")
     booknav.append("      link: contents/")
-    booknav.append("    - text: 卷")
+    booknav.append("    - text: 章节")
     booknav.append("      children:")
-    for vi, vol in enumerate(book["volumes"]):
-        chapters = [c for c in book["chapters"] if c["vol"] == vi]
-        if not chapters:
-            continue
-        booknav.append("        - text: %s　%s" % (vol["label"], vol["zh"]))
-        booknav.append("          link: chapters/%s/" % chapter_slug(chapters[0]))
+    if vols:
+        for vi, vol in enumerate(vols):
+            chapters = [c for c in book["chapters"] if c["vol"] == vi]
+            if not chapters:
+                continue
+            booknav.append("        - text: %s　%s" % (vol["label"], vol["zh"]))
+            booknav.append("          link: chapters/%s/" % chapter_slug(chapters[0]))
+    else:
+        for c in book["chapters"]:
+            booknav.append("        - text: 第 %d 章　%s" % (c["num"], c["zh"]))
+            booknav.append("          link: chapters/%s/" % chapter_slug(c))
     booknav.append("    - text: 附录")
     booknav.append("      children:")
     booknav.append("        - text: 术语表")
@@ -329,7 +369,6 @@ def sync_nav(book):
     text = update_region(text, "# NAV:START", "# NAV:END", "\n".join(nav))
     text = update_region(text, "# BOOKNAV:START", "# BOOKNAV:END", "\n".join(booknav))
     path.write_text(text, encoding="utf-8")
-
 
 def main():
     book = load_book()

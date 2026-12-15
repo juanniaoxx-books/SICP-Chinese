@@ -73,16 +73,11 @@ not_in_nav: |
 
 # NAV:START
 nav:
-  - 卷一　构造过程抽象:
-      - 第 1 章　构造过程抽象: chapters/ch01.md
-  - 卷二　构造数据抽象:
-      - 第 2 章　构造数据抽象: chapters/ch02.md
-  - 卷三　模块化、对象和状态:
-      - 第 3 章　模块化、对象和状态: chapters/ch03.md
-  - 卷四　元语言抽象:
-      - 第 4 章　元语言抽象: chapters/ch04.md
-  - 卷五　寄存器机器里的计算:
-      - 第 5 章　寄存器机器里的计算: chapters/ch05.md
+  - 第 1 章　构造过程抽象: chapters/ch01.md
+  - 第 2 章　构造数据抽象: chapters/ch02.md
+  - 第 3 章　模块化、对象和状态: chapters/ch03.md
+  - 第 4 章　元语言抽象: chapters/ch04.md
+  - 第 5 章　寄存器机器里的计算: chapters/ch05.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md
@@ -98,17 +93,17 @@ extra:
       link: .
     - text: 目录
       link: contents/
-    - text: 卷
+    - text: 章节
       children:
-        - text: 卷一　构造过程抽象
+        - text: 第 1 章　构造过程抽象
           link: chapters/ch01/
-        - text: 卷二　构造数据抽象
+        - text: 第 2 章　构造数据抽象
           link: chapters/ch02/
-        - text: 卷三　模块化、对象和状态
+        - text: 第 3 章　模块化、对象和状态
           link: chapters/ch03/
-        - text: 卷四　元语言抽象
+        - text: 第 4 章　元语言抽象
           link: chapters/ch04/
-        - text: 卷五　寄存器机器里的计算
+        - text: 第 5 章　寄存器机器里的计算
           link: chapters/ch05/
     - text: 附录
       children:
