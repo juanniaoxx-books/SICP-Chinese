@@ -1,94 +1,54 @@
-# CS 教材中文译注 · 开箱即用套件
+# 计算机程序的构造和解释
 
-把一本英文计算机教材（PDF）丢给 AI agent，逐章翻译成中文译注，并生成 MkDocs + Material 站点（可直接发布到 GitHub Pages）。
+**Structure and Interpretation of Computer Programs, Second Edition**
 
-## 一、最快路径
+中文译注 · Harold Abelson、Gerald Jay Sussman、Julie Sussman · MIT Press, 1996 · 第二版
 
-1. **装依赖**（只需一次）：
-   ```bash
-   python3 -m venv .venv
-   .venv/bin/pip install -r requirements.txt
-   ```
+> 从「构造过程抽象」到「构造数据抽象」、模块化与状态、元语言抽象、寄存器机器——一本讲怎样用程序构造系统、以及语言本身怎样被构造出来的经典教材。
 
-2. **初始化项目**：把套件目录当工作区，原书 PDF 放在任意位置：
-   ```bash
-   python scripts/init_book.py --pdf "/path/book.pdf" \
-       --title "数据库系统概念" --en-title "Database System Concepts" \
-       --edition "第七版" --authors "Abraham Silberschatz 等" \
-       --publisher "McGraw-Hill, 2020" --dest .
-   ```
-   生成 `book.yml`（章与卷）、`mkdocs.yml`、`docs/`、`images/`、`work/` 等。
-   然后手工把 `book.yml` 里每章的 `zh: 第N章` 改成真正的中文标题（这是唯一必须手改的地方）。
+## 收录范围
 
-3. **把 `TRANSLATION_WORKFLOW.md` 整段交给 AI agent**，并把里面的
-   `{{PDF_PATH}}`、`{{SITE_DIR}}` 等占位符换成本项目的实际值。
-   agent 会按「抽取 → 裁图 → 切分 → 并行翻译 → 统稿 → 构建 → 提交」逐章推进。
+- **保留**：第 1–5 章正文、小节标题、图题、脚注与代码清单，以及 **原书全部习题（Exercise 1.1–5.52，共 356 题）**。
+- 章节按第 1–5 章平铺，**不分卷**。
+- 原文的 Foreword、两版 Preface、Acknowledgments、References、List of Exercises / Figures、Index 等前后辅文未收录。
+- 判断题、习题在正文中的交叉引用按原文保留。
 
-## 二、目录结构
+## 翻译与排版约定
 
-```text
-book.yml                 卷与章的注册表（唯一的项目配置）
-mkdocs.yml               站点配置（nav 由脚本写入标记区间）
-scripts/
-  init_book.py           读 PDF 目录，生成 project 骨架
-  extract_pdf.py         按章抽取英文正文（带页码标记）
-  crop_figures.py        按图题自动裁切插图（PyMuPDF）
-  split_chapter.py       按页把一章切成若干分片
-  assemble_chapter.py    合并分片：脚注重编号、断句拼接、注号重排
-  build_site.py          生成章节页/目录/术语表/导航/封面统计
-  check_links.py         检查站内链接与锚点
-templates/               首页、关于页、mkdocs、译文规范模板
-theme/                   CSS、JS、字体、页头与 404 覆写
-docs/                    站点源（首页、关于、assets、生成物）
-images/chNN/             每章插图
-data/glossary.tsv        全书术语表（en / zh / note / chapter）
-work/                    抽取的原文、译文草稿、导读（不入库）
-```
+- Scheme 代码用 `scheme` 代码块（SICP 的代码以缩进对齐，本译本保留）；shell 输出用 `text`。
+- 图号沿用原书；示意图用按原书裁切的 PNG，代码清单图改写为代码块并保留图题。
+- 公式用 MathJax 渲染，行内 `$...$`，独立公式 `$$...$$`。
+- 原书习题一律译出，题号沿用原书，以 `**习题 1.1**` 起始，不删题。
+- 术语表在附录 `glossary`；首次出现的术语给出 `中文（English）`。
 
-## 三、逐章操作（手工版）
+## 进度
+
+| 章节 | 状态 |
+| --- | --- |
+| 第 1 章 构造过程抽象 | 已完成（习题 1.1–1.46） |
+| 第 2 章 构造数据抽象 | 已完成（习题 2.1–2.97） |
+| 第 3 章 模块化、对象和状态 | 已完成（习题 3.1–3.82） |
+| 第 4 章 元语言抽象 | 已完成（习题 4.1–4.79） |
+| 第 5 章 寄存器机器里的计算 | 已完成（习题 5.1–5.52） |
+
+全书约 23.4 万汉字、5 章 22 节、83 幅插图、5 张表格。
+
+## 本地预览
 
 ```bash
-# 1. 抽取一章（BOOK_PDF 也可用环境变量）
-.venv/bin/python scripts/extract_pdf.py --pdf "$BOOK_PDF" --chapter 15
-
-# 2. 裁图（生成 images/ch15/fig-15-N.png）
-.venv/bin/python scripts/crop_figures.py --pdf "$BOOK_PDF" --chapter 15
-
-# 3. 切分（页码见 PDF 书签）
-.venv/bin/python scripts/split_chapter.py --chapter 15 \
-  --spec "A:718-729:15.1 概述/15.2 代价,B:730-747:15.4 排序/15.5 连接,C:748-764:其余"
-
-# 4. 派单翻译（见 TRANSLATION_WORKFLOW.md 的模板），草稿写到 work/drafts/ch15.partA.md 等
-
-# 5. 写章首材料
-#    work/ch15_abstract.md（本章导读）
-#    work/ch15_intro.md（章首总述段）
-#    work/ch15_terms.tsv（新增术语，en/zh/说明）
-
-# 6. 统稿
-.venv/bin/python scripts/assemble_chapter.py --chapter 15 --parts A,B,C
-
-# 7. 构建
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/build_site.py
 .venv/bin/mkdocs build --strict
-.venv/bin/mkdocs serve        # 预览 http://127.0.0.1:8000/<site_url 路径>/
+python scripts/check_links.py
 ```
 
-## 四、质量闸门
+## 目录结构
 
-- `mkdocs build --strict` 必须零警告；
-- `python scripts/check_links.py` 无缺失链接、无缺失锚点；
-- 截图抽查：章节页顶部、一个代码块、一幅图、一处表格、页脚；
-- 术语一致性：新词不得与 `data/glossary.tsv` 冲突；
-- 每章单独 commit，便于回滚。
-
-## 五、发布到 GitHub Pages
-
-1. 新建仓库，把目录推送到 `main`；
-2. 修改 `mkdocs.yml` 的 `site_url` 与 `extra.repo`；
-3. 仓库 Settings → Pages → Source 选 **GitHub Actions**；
-4. 推送后 `.github/workflows/deploy.yml` 自动构建发布。
-
-## 六、说明
-
-译文仅供学习交流，原书版权归原作者与出版方所有。请勿将整本译文用于商业用途。
+```text
+book.yml          章与册的注册表（五章平铺，不分卷）
+c1.md … c5.md      章节源文件
+images/chNN/      按原书图号裁好的插图
+data/glossary.tsv  术语表
+scripts/          抽取、裁图、切分、构建、链接检查
+docs/             MkDocs 源（首页、关于、assets）
+```

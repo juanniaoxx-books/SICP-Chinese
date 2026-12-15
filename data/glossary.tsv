@@ -1,1 +1,268 @@
 en	zh	note	chapter
+accumulation function	累积函数		1
+accumulator	累加器		2
+Ackermann's function	阿克曼函数		1
+action	动作		5
+agenda	议程		3
+algebraic specification	代数规格说明		2
+aliasing	别名		3
+anonymous procedure	匿名过程		1
+applicative-order evaluation	应用序求值		1
+applicative-order language	应用序语言		4
+arbiter	仲裁器		3
+assembler	汇编器		5
+atom	原子		1
+average damping	平均阻尼		1
+backbone	骨架		3
+backquote	反引号		5
+balanced	平衡的		2
+barrier synchronization	屏障同步		3
+basic machine model	基本机器模型		5
+binding	约束		3
+binomial coefficients	二项式系数		1
+black box	黑箱		1
+block structure	块结构		1
+bound variable	约束变量		1
+box-and-pointer notation	盒—指针表示法		2
+breakpoint	断点		5
+broken heart	断心		5
+cache-coherence protocols	缓存一致性协议		3
+call-by-name	按名调用		3
+call-by-need	按需调用		3
+Carmichael numbers	卡迈克尔数		1
+case analysis	分情况分析		1
+cell	单元格		3
+chronological backtracking	按时间顺序回溯		4
+Church numerals	邱奇计数		2
+Church-Turing thesis	丘奇-图灵论题		4
+clause	子句		1
+closed world assumption	封闭世界假设		4
+closure	闭包		2
+closure property	闭包性质		2
+code generator	代码生成器		5
+coercion	强制		2
+combination	组合式		1
+compacting garbage collector	压缩式垃圾回收器		5
+compilation	编译		5
+compile-time environment	编译期环境		5
+compiled code	编译代码		5
+compiler	编译器		5
+compound data	复合数据		2
+compound procedure	复合过程		1
+computability	可计算性		4
+conditional branch	条件分支		5
+conditional expression	条件表达式		1
+connector	连接器		3
+constraint network	约束网络		3
+constructor	构造器		2
+continuation procedure	延续过程		4
+controller	控制器		5
+controller diagram	控制器图		5
+conventional interfaces	常规接口		2
+data	数据		1
+data abstraction	数据抽象		2
+data paths	数据通路		5
+data-directed programming	数据导向编程		2
+deadlock	死锁		3
+declarative knowledge	陈述性知识		1
+deep binding	深绑定		4
+definite integral	定积分		1
+delayed evaluation	延迟求值		3
+dependency-directed backtracking	依赖导向回溯		4
+depth-first search	深度优先搜索		4
+derivative	导数		1
+derived expression	派生表达式		4
+dispatching on type	按类型分派		2
+displacement number	位移数		5
+driver loop	驱动循环		4
+empty list	空表		2
+entry	条目		2
+enumerator	枚举器		2
+environment	环境		1
+environment model	环境模型		3
+error tolerance	误差容限		1
+Euclid's Algorithm	欧几里得算法		1
+evaluator	求值器		4
+event-driven simulation	事件驱动模拟		3
+explicit-control evaluator	显式控制求值器		5
+failure continuation	失败延续		4
+Fermat test	费马检验		1
+Fermat's Last Theorem	费马大定理		1
+Fermat's Little Theorem	费马小定理		1
+filter	过滤器		1
+first-class status	一等身份		1
+fixed point	不动点		1
+fixed-length code	定长编码		2
+forcing	强制		4
+frame	框架		2
+frame coordinate map	框架坐标映射		2
+framed-stack	分帧栈		5
+free list	空闲表		5
+front	前端		3
+function box	函数盒		3
+functional programming	函数式程序设计		3
+garbage collection	垃圾回收		5
+garbage collector	垃圾回收器		3
+generic operations	通用操作		2
+generic procedure	通用过程		2
+global environment	全局环境		1
+golden ratio	黄金比		1
+greatest common divisor	最大公约数		1
+Halting Theorem	停机定理		4
+hiding principle	隐藏原则		3
+hierarchy of types	类型层次结构		2
+higher-order procedures	高阶过程		1
+Horner's rule	霍纳法则		2
+Huffman encoding method	Huffman 编码法		2
+identity	身份		3
+imperative knowledge	命令性知识		1
+imperative programming	命令式程序设计		3
+indeterminate	未定元		2
+instruction	指令		5
+instruction execution procedure	指令执行过程		5
+instruction sequence	指令序列		5
+instruction sequence combiner	指令序列组合器		5
+instruction tracing	指令跟踪		5
+interning symbols	符号驻留		5
+interpretation	解释		5
+interval	区间		2
+interval arithmetic	区间算术		2
+iterative improvement	迭代改进		1
+iterative process	迭代进程		1
+label	标签		5
+lazy evaluation	惰性求值		4
+lexical address	词法地址		5
+lexical addressing	词法寻址		4
+lexical scoping	词法作用域		1
+linear iterative process	线性迭代进程		1
+linear recursive process	线性递归进程		1
+linkage	连接		5
+linkage descriptor	连接描述符		5
+list	表		1
+list-structured data	表结构数据		2
+local environment	局部环境		1
+logical composition operations	逻辑组合运算		1
+machine language	机器语言		5
+macro	宏		4
+map	映射		2
+mark-sweep	标记-清除		5
+means of abstraction	抽象手段		1
+means of combination	组合手段		1
+memoization	记忆化		1
+message passing	消息传递		2
+message-passing style	消息传递风格		3
+metacircular	元循环的		4
+metalinguistic abstraction	元语言抽象		4
+method of abstract models	抽象模型法		2
+Monte Carlo integration	蒙特卡洛积分		3
+Monte Carlo simulation	蒙特卡洛模拟		3
+mutable data object	可变数据对象		3
+mutator	变异器		3
+mutex	互斥量		3
+mutual exclusion problem	互斥问题		3
+native language	本机语言		5
+Newton's method	牛顿法		1
+non-strict	非严格		4
+nondeterministic	非确定性		3
+nondeterministic choice point	非确定性选择点		4
+nondeterministic computing	非确定性计算		4
+nondirectionality	无方向性		3
+normal-order evaluation	正则序求值		1
+normal-order language	正则序语言		4
+object code	目标代码		5
+object program	目标程序		5
+open-code	开码		5
+operand	运算对象		1
+operator	运算符		1
+order of growth	增长阶		1
+painter	画家		2
+Pascal's triangle	帕斯卡三角形		1
+pattern matcher	模式匹配程序		4
+pattern matching	模式匹配		4
+pattern variable	模式变量		4
+pattern-directed access	模式导向访问		4
+pipelining	流水线		3
+predicate	谓词		1
+prefix code	前缀码		2
+prefix notation	前缀表示法		1
+pretty-printing	美化打印		1
+primitive constraint	基本约束		3
+primitive expression	基本表达式		1
+probabilistic algorithms	概率算法		1
+procedural abstraction	过程抽象		1
+procedural representation	过程性表示		2
+procedure	过程		1
+pseudo-random sequence	伪随机序列		3
+queue	队列		3
+radicand	被开方数		1
+Ramanujan numbers	拉马努金数		3
+read-eval-print loop	读取—求值—打印循环		1
+rear	后端		3
+recursion equations	递归方程		1
+recursion theory	递归论		4
+recursive process	递归进程		1
+referential transparency	引用透明性		3
+register	寄存器		5
+register machine	寄存器机器		5
+Russian peasant method	俄罗斯农夫乘法		1
+scope	作用域		1
+selector	选择器		2
+semaphore	信号量		3
+sequence	序列		2
+sequence accelerator	序列加速器		3
+serialization	串行化		3
+serializer	串行化器		3
+series RLC circuit	串联 RLC 电路		3
+shadow	遮蔽		3
+smoothing	平滑化		1
+source language	源语言		5
+source program	源程序		5
+special form	特殊形式		1
+stack	栈		1
+state variable	状态变量		3
+statement	语句		5
+stop-and-copy	停止并复制		5
+storage allocation	存储分配		5
+stratified design	分层设计		2
+stream	流		3
+stream processing	流处理		1
+strict	严格		4
+subroutine	子程序		5
+substitution model	代换模型		1
+subtype	子类型		2
+success continuation	成功延续		4
+successive approximations	逐次逼近		1
+successive squaring	逐次平方		1
+supertype	超类型		2
+symbolic differentiation	符号微分		2
+symbolic expressions	符号表达式		2
+syntactic sugar	语法糖		1
+syntactic transformation	语法变换		4
+syntax	语法		1
+tableau	表列		3
+tabulation	制表		1
+tagged architecture	标记体系结构		5
+tagged data	带标签数据		5
+tail recursion	尾递归		1
+tail-recursive	尾递归的		1
+target	目标		5
+test instruction	检验指令		5
+thunk	兑换器		4
+time segment	时间段		3
+tolerance	容差		1
+tower	塔		2
+tree accumulation	树累积		1
+tree recursion	树形递归		1
+truth maintenance	真值维护		4
+Turing machine	图灵机		4
+type tag	类型标签		2
+typed pointers	类型化指针		5
+unconditional branch	无条件分支		5
+unification	合一		4
+univariate polynomials	一元多项式		2
+universal machine	通用机器		4
+variable-length code	变长编码		2
+vector	向量		5
+very high-level languages	甚高级语言		1
+width	宽度		2
+wishful thinking	一厢情愿的思维		2
