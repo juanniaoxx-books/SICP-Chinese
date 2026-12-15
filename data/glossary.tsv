@@ -50,6 +50,8 @@ compiler	编译器		5
 compound data	复合数据		2
 compound procedure	复合过程		1
 computability	可计算性		4
+computational process	计算过程	与“过程（procedure）”相对：过程是静态描述，计算过程是执行时的演化	1
+concurrent process	并发进程	3.4 节沿用并发领域的通行译法	3
 conditional branch	条件分支		5
 conditional expression	条件表达式		1
 connector	连接器		3
@@ -128,14 +130,14 @@ interpretation	解释		5
 interval	区间		2
 interval arithmetic	区间算术		2
 iterative improvement	迭代改进		1
-iterative process	迭代进程		1
+iterative process	迭代计算过程		1
 label	标签		5
 lazy evaluation	惰性求值		4
 lexical address	词法地址		5
 lexical addressing	词法寻址		4
 lexical scoping	词法作用域		1
-linear iterative process	线性迭代进程		1
-linear recursive process	线性递归进程		1
+linear iterative process	线性迭代计算过程		1
+linear recursive process	线性递归计算过程		1
 linkage	连接		5
 linkage descriptor	连接描述符		5
 list	表		1
@@ -191,7 +193,7 @@ primitive expression	基本表达式		1
 probabilistic algorithms	概率算法		1
 procedural abstraction	过程抽象		1
 procedural representation	过程性表示		2
-procedure	过程		1
+procedure	过程	静态描述；执行时的演化称为“计算过程”（process）	1
 pseudo-random sequence	伪随机序列		3
 queue	队列		3
 radicand	被开方数		1
@@ -200,7 +202,7 @@ read-eval-print loop	读取—求值—打印循环		1
 rear	后端		3
 recursion equations	递归方程		1
 recursion theory	递归论		4
-recursive process	递归进程		1
+recursive process	递归计算过程		1
 referential transparency	引用透明性		3
 register	寄存器		5
 register machine	寄存器机器		5
