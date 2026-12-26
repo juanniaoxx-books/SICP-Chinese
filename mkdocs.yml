@@ -32,6 +32,7 @@ theme:
         name: 切换到浅色模式
   features:
     - navigation.sections
+    - navigation.indexes
     - navigation.top
     - navigation.footer
     - navigation.tracking
@@ -73,11 +74,38 @@ not_in_nav: |
 
 # NAV:START
 nav:
-  - 第 1 章　构造过程抽象: chapters/ch01.md
-  - 第 2 章　构造数据抽象: chapters/ch02.md
-  - 第 3 章　模块化、对象和状态: chapters/ch03.md
-  - 第 4 章　元语言抽象: chapters/ch04.md
-  - 第 5 章　寄存器机器里的计算: chapters/ch05.md
+  - 第 1 章　构造过程抽象:
+      - "章首与导读": chapters/ch01/index.md
+      - "1.1 程序设计的基本元素": chapters/ch01/11-程序设计的基本元素.md
+      - "1.2 过程与它们所产生的计算过程": chapters/ch01/12-过程与它们所产生的计算过程.md
+      - "1.3 用高阶过程构造抽象": chapters/ch01/13-用高阶过程构造抽象.md
+  - 第 2 章　构造数据抽象:
+      - "章首与导读": chapters/ch02/index.md
+      - "2.1 数据抽象引论": chapters/ch02/21-数据抽象引论.md
+      - "2.2 层次性数据和闭包性质": chapters/ch02/22-层次性数据和闭包性质.md
+      - "2.3 符号数据": chapters/ch02/23-符号数据.md
+      - "2.4 抽象数据的多重表示": chapters/ch02/24-抽象数据的多重表示.md
+      - "2.5 带泛型操作的系统": chapters/ch02/25-带泛型操作的系统.md
+  - 第 3 章　模块化、对象和状态:
+      - "章首与导读": chapters/ch03/index.md
+      - "3.1 赋值与局部状态": chapters/ch03/31-赋值与局部状态.md
+      - "3.2 求值的环境模型": chapters/ch03/32-求值的环境模型.md
+      - "3.3 用可变数据建模": chapters/ch03/33-用可变数据建模.md
+      - "3.4 并发：时间是一个本质问题": chapters/ch03/34-并发时间是一个本质问题.md
+      - "3.5 流": chapters/ch03/35-流.md
+  - 第 4 章　元语言抽象:
+      - "章首与导读": chapters/ch04/index.md
+      - "4.1 元循环求值器": chapters/ch04/41-元循环求值器.md
+      - "4.2 Scheme 的变体——惰性求值": chapters/ch04/42-scheme-的变体惰性求值.md
+      - "4.3 Scheme 的变体——非确定性计算": chapters/ch04/43-scheme-的变体非确定性计算.md
+      - "4.4 逻辑编程": chapters/ch04/44-逻辑编程.md
+  - 第 5 章　寄存器机器里的计算:
+      - "章首与导读": chapters/ch05/index.md
+      - "5.1 设计寄存器机器": chapters/ch05/51-设计寄存器机器.md
+      - "5.2 寄存器机器模拟器": chapters/ch05/52-寄存器机器模拟器.md
+      - "5.3 存储分配与垃圾回收": chapters/ch05/53-存储分配与垃圾回收.md
+      - "5.4 显式控制求值器": chapters/ch05/54-显式控制求值器.md
+      - "5.5 编译": chapters/ch05/55-编译.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md
@@ -118,4 +146,5 @@ extra_css:
 
 extra_javascript:
   - assets/js/book.js
+  - assets/js/chapter-redirect.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
